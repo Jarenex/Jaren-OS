@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "satoshi-regular";
+  src: url("/src/assets/fonts/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-medium";
+  src: url("/src/assets/fonts/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-bold";
+  src: url("/src/assets/fonts/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-black";
+  src: url("/src/assets/fonts/Satoshi-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --bg-color: #050007;
+  --bg-alt: #090111;
+  --surface: #12051d;
+  --surface-elevated: #1d0b2a;
+  --glass: rgba(255, 255, 255, 0.04);
+  --text-color: #f9f5ff;
+  --text-muted: #c2b0d3;
+  --text-subtle: #9275ab;
+  --primary-color: #ff1493;
+  --primary-soft: #ff55b3;
+  --accent-color: #ff64d8;
+  --accent-secondary: #ff89ff;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-highlight: rgba(255, 20, 147, 0.08);
+  --ring-color: rgba(255, 20, 147, 0.5);
+  --shadow-glow: 0 24px 60px rgba(255, 20, 147, 0.18);
+  --gradient-primary: linear-gradient(135deg, #ff1493 0%, #ff64d8 50%, #ffa6ff 100%);
+  --gradient-sheen: radial-gradient(circle at top, rgba(255, 100, 216, 0.4), transparent 60%);
+
+  --background: var(--bg-color);
+  --foreground: var(--text-color);
+  --card: var(--surface);
+  --card-foreground: var(--text-color);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-color);
+  --primary: var(--primary-color);
+  --primary-foreground: #120312;
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--text-color);
+  --muted: rgba(255, 255, 255, 0.08);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--accent-color);
+  --accent-foreground: #1a0116;
+  --destructive: #ff5c7a;
+  --border: var(--border-color);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: var(--ring-color);
+  --chart-1: #ff1493;
+  --chart-2: #ff64d8;
+  --chart-3: #ffa6ff;
+  --chart-4: #ff4d77;
+  --chart-5: #ff9ace;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-color);
+  --sidebar-primary: var(--primary-color);
+  --sidebar-primary-foreground: #140313;
+  --sidebar-accent: var(--accent-color);
+  --sidebar-accent-foreground: #1b0218;
+  --sidebar-border: var(--border-color);
+  --sidebar-ring: var(--ring-color);
+}
+
+.dark {
+  --background: var(--bg-alt);
+  --foreground: var(--text-color);
+  --card: var(--surface);
+  --card-foreground: var(--text-color);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-color);
+  --primary: var(--primary-color);
+  --primary-foreground: #120312;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--text-color);
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--accent-color);
+  --accent-foreground: #1a0116;
+  --destructive: #ff5c7a;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: var(--ring-color);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-color);
+  --sidebar-primary: var(--primary-color);
+  --sidebar-primary-foreground: #120312;
+  --sidebar-accent: var(--accent-color);
+  --sidebar-accent-foreground: #1a0116;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: var(--ring-color);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background: radial-gradient(circle at top, rgba(255, 20, 147, 0.14), transparent 55%), var(--bg-color);
+    color: var(--text-color);
+    font-family: "satoshi-regular", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: rgba(255, 20, 147, 0.4);
+    color: var(--text-color);
+  }
+}
+
+.pink-sheen {
+  background-image: var(--gradient-sheen);
+}
+
+.glass-panel {
+  backdrop-filter: blur(16px);
+  background: var(--glass);
+  border: 1px solid var(--border-color);
+}
+
+.glow-border {
+  box-shadow: var(--shadow-glow);
+}
